@@ -1,0 +1,26 @@
+function isPrime(num) {
+  if (typeof num !== "number" || !Number.isInteger(num) || num <= 1) {
+    return false;
+  }
+
+  if (num === 2) {
+    return true;
+  }
+
+  if (num % 2 === 0) {
+    return false;
+  }
+
+  const limit = Math.sqrt(num);
+  for (let divisor = 3; divisor <= limit; divisor += 2) {
+    if (num % divisor === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+module.exports = {
+  isPrime,
+};
